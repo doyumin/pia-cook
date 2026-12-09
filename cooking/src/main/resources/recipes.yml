@@ -1,0 +1,93 @@
+# 요리 레시피 (데모). /cook reload 로 다시 불러온다.
+#
+# 재료는 정확히 이 구성이어야 일치한다 (순서 무관). 같은 조리 도구에서 재료 구성이 같은 레시피는 둘 수 없다.
+# 재료 키는 따옴표로 감싼다: 바닐라는 "minecraft:<키>", 커스텀은 items.yml 의 ID.
+#
+# 항목:
+#   name             표시 이름
+#   station          조리 도구 ID (stations.yml)
+#   ingredients      재료 ID: 개수
+#   main-ingredient  (선택) 주재료. 등급 계산에서 가중치를 더 받는다. 기본은 개수가 가장 많은 재료 (같으면 먼저 적힌 것).
+#   result           item(items.yml 의 요리 ID), amount(기본 1)
+#   cook-seconds     기본 조리 시간(초). 숙련도 보정 전
+#   mastery-exp      요리 숙련도 경험치 (숙련도 플러그인이 CookCollectEvent 로 읽음)
+#   island-exp       섬 경험치 (섬 플러그인이 CookCollectEvent 로 읽음)
+recipes:
+  # ---- 냄비 ----
+  tomato_soup:
+    name: 토마토 수프
+    station: pot
+    ingredients:
+      "farm:tomato": 2        # 개수가 가장 많아서 자동으로 주재료
+      "farm:onion": 1
+      "farm:salt": 1
+    result:
+      item: "food:tomato_soup"
+      amount: 1
+    cook-seconds: 20
+    mastery-exp: 10
+    island-exp: 5
+  veggie_stew:
+    name: 야채 스튜
+    station: pot
+    ingredients:
+      "minecraft:potato": 2
+      "minecraft:carrot": 1
+      "farm:cabbage": 1
+      "farm:salt": 1
+    result:
+      item: "food:veggie_stew"
+    cook-seconds: 30
+    mastery-exp: 15
+    island-exp: 8
+  mushroom_soup:
+    name: 버섯 수프
+    station: pot
+    ingredients:
+      "minecraft:brown_mushroom": 3
+      "farm:onion": 1
+      "farm:salt": 1
+    result:
+      item: "food:mushroom_soup"
+    cook-seconds: 25
+    mastery-exp: 12
+    island-exp: 6
+
+  # ---- 프라이팬 ----
+  fried_egg:
+    name: 계란 프라이
+    station: frying_pan
+    ingredients:
+      "minecraft:egg": 1
+      "farm:salt": 1
+    result:
+      item: "food:fried_egg"
+    cook-seconds: 10
+    mastery-exp: 5
+    island-exp: 2
+  onion_steak:
+    name: 양파 스테이크
+    station: frying_pan
+    ingredients:
+      "minecraft:beef": 1
+      "farm:onion": 1
+      "farm:salt": 1
+    main-ingredient: "minecraft:beef"
+    result:
+      item: "food:onion_steak"
+    cook-seconds: 25
+    mastery-exp: 15
+    island-exp: 8
+  potato_pancake:
+    name: 감자전
+    station: frying_pan
+    ingredients:
+      "minecraft:potato": 2
+      "minecraft:egg": 1
+      "farm:salt": 1
+    result:
+      item: "food:potato_pancake"
+      amount: 2
+    cook-seconds: 20
+    mastery-exp: 10
+    island-exp: 5
