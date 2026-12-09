@@ -1,0 +1,96 @@
+# 요리 플러그인 커스텀 아이템 (재료와 요리). /cook reload 로 다시 불러온다.
+#
+# 아이템 ID 는 "<분류>:<이름>" 형태이고 키는 따옴표로 감싼다. minecraft: 는 바닐라 아이템용으로 예약되어 있다.
+# 바닐라 아이템은 여기에 적을 필요 없이 레시피에서 minecraft:<키> 로 바로 쓴다 (등급 1).
+#
+# 항목:
+#   material  바닐라 아이템 (CAULDRON, cauldron, minecraft:cauldron 모두 가능)
+#   name      표시 이름. 등급에 따라 색이 붙고 아래에 별과 등급 이름이 표시된다.
+#   model     (선택) 리소스팩 아이템 모델 ID, 예: "pia:food/tomato_soup". 없으면 바닐라 외형.
+#   eating    (선택) 있으면 먹을 수 있는 아이템. 없으면 재료 같은 일반 아이템.
+#     nutrition      배고픔 회복량 (기본 4)
+#     saturation     포화도 (기본 4.0)
+#     always-edible  배부를 때도 먹을 수 있는지 (기본 true)
+#     effects        먹었을 때 버프 목록: effect(바닐라 포션 효과 키), amplifier(0 = I단계), seconds(1등급 기준 초)
+#
+# 버프 지속시간은 등급이 높을수록 길어진다: seconds × (1 + 0.25 × (등급 - 1)).
+# 증가율은 content.yml 의 eating.duration-bonus-per-grade 로 바꾼다. 단계(amplifier)는 등급과 무관하다.
+items:
+  # ---- 재료 (임시) ----
+  # farm:* 는 농사 플러그인이 생기기 전까지 테스트용으로 쓰는 임시 재료다.
+  # 농사 플러그인이 같은 ID 를 PDC 로 찍어서 주면 이 정의는 지우거나 그대로 둬도 된다.
+  "farm:tomato":     # 임시
+    material: red_dye
+    name: 토마토
+  "farm:onion":      # 임시
+    material: orange_dye
+    name: 양파
+  "farm:cabbage":    # 임시
+    material: lime_dye
+    name: 양배추
+  "farm:salt":       # 임시
+    material: sugar
+    name: 소금
+
+  # ---- 요리 ----
+  "food:tomato_soup":
+    material: beetroot_soup
+    name: 토마토 수프
+    # model: "pia:food/tomato_soup"
+    eating:
+      nutrition: 7
+      saturation: 8.0
+      effects:
+        - { effect: regeneration, amplifier: 0, seconds: 8 }
+  "food:veggie_stew":
+    material: rabbit_stew
+    name: 야채 스튜
+    eating:
+      nutrition: 8
+      saturation: 9.0
+      effects:
+        - { effect: speed, amplifier: 0, seconds: 40 }
+  "food:mushroom_soup":
+    material: mushroom_stew
+    name: 버섯 수프
+    eating:
+      nutrition: 6
+      saturation: 7.0
+      effects:
+        - { effect: night_vision, amplifier: 0, seconds: 40 }
+        - { effect: resistance, amplifier: 0, seconds: 20 }
+  "food:fried_egg":
+    material: bread
+    name: 계란 프라이
+    eating:
+      nutrition: 5
+      saturation: 6.0
+      effects:
+        - { effect: haste, amplifier: 0, seconds: 30 }
+  "food:onion_steak":
+    material: cooked_beef
+    name: 양파 스테이크
+    eating:
+      nutrition: 10
+      saturation: 12.0
+      effects:
+        - { effect: strength, amplifier: 0, seconds: 20 }
+  "food:potato_pancake":
+    material: baked_potato
+    name: 감자전
+    eating:
+      nutrition: 6
+      saturation: 6.0
+      effects:
+        - { effect: jump_boost, amplifier: 0, seconds: 30 }
+
+  # ---- 실패작 (필수) ----
+  # 레시피와 맞지 않는 재료로 조리하면 나온다. 항상 1등급. 이 ID 는 코드에서 쓰므로 바꾸면 안 된다.
+  "food:failed_dish":
+    material: rotten_flesh
+    name: 정체불명의 요리
+    eating:
+      nutrition: 2
+      saturation: 0.5
+      effects:
+        - { effect: nausea, amplifier: 0, seconds: 8 }
