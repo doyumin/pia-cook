@@ -1,0 +1,10 @@
+# model: namespace:item_model
+stations:
+  pot:
+    name: 냄비
+    material: CAULDRON
+    ingredient-slots: 5
+  frying_pan:
+    name: 프라이팬
+    material: POLISHED_BLACKSTONE
+    ingredient-slots: 5
