@@ -5,7 +5,7 @@ package pia.cooking.kitchen;
  *
  * @param recipe      일치하는 레시피. null 이면 실패작
  * @param displayName 버튼 등에 보여줄 이름 (레시피 이름 또는 "정체불명의 요리")
- * @param cookSeconds 기본 조리 시간(초)
+ * @param cookSeconds 기본 조리 시간(초). 숙련도 보정 전 값이라 실제 {@link CookOutcome#cookSeconds()} 와 다를 수 있다
  */
 public record CookPlan(Recipe recipe, String displayName, int cookSeconds) {
 

@@ -1,5 +1,7 @@
 package pia.cooking.kitchen;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -29,6 +31,7 @@ public record Recipe(
         int islandExp
 ) {
     public Recipe {
-        ingredients = Map.copyOf(ingredients);
+        // yml 순서를 유지 (레시피북 표시용)
+        ingredients = Collections.unmodifiableMap(new LinkedHashMap<>(ingredients));
     }
 }
