@@ -33,4 +33,7 @@ public interface Kitchen {
      * @throws IllegalArgumentException 재료가 하나도 없을 때
      */
     CookOutcome cook(String stationId, List<ItemStack> ingredients, UUID cookerId, Block station);
+
+    /** 레시피 ID 로 조회 (재시작 후 저장된 조리 상태에서 Recipe 를 복원할 때). 없으면 empty. */
+    Optional<Recipe> recipe(String recipeId);
 }

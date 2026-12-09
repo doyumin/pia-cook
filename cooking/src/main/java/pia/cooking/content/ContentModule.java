@@ -6,6 +6,7 @@ import pia.cooking.CookingPlugin;
 import pia.cooking.kitchen.CookOutcome;
 import pia.cooking.kitchen.CookPlan;
 import pia.cooking.kitchen.Kitchen;
+import pia.cooking.kitchen.Recipe;
 
 import java.util.List;
 import java.util.Optional;
@@ -42,6 +43,11 @@ public final class ContentModule {
             @Override
             public CookOutcome cook(String stationId, List<ItemStack> ingredients, UUID cookerId, Block station) {
                 throw new UnsupportedOperationException("content 모듈 미구현");
+            }
+
+            @Override
+            public Optional<Recipe> recipe(String recipeId) {
+                return Optional.empty();
             }
         };
     }
