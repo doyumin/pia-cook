@@ -1,0 +1,5 @@
+# 서버 공통 아이템 포맷 (농사 플러그인 등과 합의 필요)
+# 아이템 PDC 의 <namespace>:item_id, <namespace>:grade 를 읽는다.
+# 운영 중에 바꾸면 기존 아이템을 못 알아보므로 주의. (재시작 필요)
+item-format:
+  namespace: pia

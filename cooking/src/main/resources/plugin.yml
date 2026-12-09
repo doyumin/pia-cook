@@ -1,0 +1,10 @@
+name: PiaCooking
+version: '${version}'
+main: pia.cooking.CookingPlugin
+api-version: '26.2'
+description: 마인팜 요리 플러그인 (조리 도구, 레시피, 요리 등급)
+
+permissions:
+  pia.cooking.admin:
+    description: /cook 관리자 명령어
+    default: op
